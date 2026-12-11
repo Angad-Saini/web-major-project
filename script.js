@@ -11,6 +11,7 @@ const lowCount = document.getElementById("lowCount");
 
 let studentArray = [];
 let highlightLow = false; // becomes true when a row is double clicked
+let lastTap = 0;          // time of the last tap (for double tap on phones)
 
 
 // CALCULATING PERCENTAGE
@@ -140,6 +141,26 @@ function displayAttendance(students) {
 
             highlightLow = !highlightLow;
             updateAttendance();
+        });
+
+
+        // Double tap (phones and tablets dont always fire dblclick)
+        row.addEventListener("touchend", (event) => {
+
+            if (event.target.tagName === "BUTTON") {
+                return;
+            }
+
+            const now = Date.now();
+
+            // two taps within 300ms = double tap
+            if (now - lastTap < 300) {
+                event.preventDefault(); // stops dblclick firing as well
+                highlightLow = !highlightLow;
+                updateAttendance();
+            }
+
+            lastTap = now;
         });
 
 

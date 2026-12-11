@@ -1,6 +1,3 @@
-/* STYLING INSPIRED BY GITHUB'S UI (github.com) */
-/* colours, borders, buttons and table style taken from GitHub's look */
-
 * {
     padding: 0;
     margin: 0;
@@ -9,8 +6,8 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    background-color: #ffffff;
-    color: #1f2328;
+    background-color: #0d1117;
+    color: #e6edf3;
 }
 
 /* HEADER - dark bar like GitHub's top navbar */
@@ -20,13 +17,14 @@ header {
     align-items: center;
     gap: 12px;
     padding: 16px 32px;
-    background-color: #24292f;
+    background-color: #010409;
+    border-bottom: 1px solid #30363d;
 }
 
 header h1 {
     font-size: 20px;
     font-weight: 600;
-    color: #ffffff;
+    color: #f0f6fc;
     letter-spacing: 1px;
 }
 
@@ -52,8 +50,8 @@ main {
     flex-wrap: wrap;
     gap: 12px;
     padding: 16px;
-    background-color: #f6f8fa;
-    border: 1px solid #d0d7de;
+    background-color: #161b22;
+    border: 1px solid #30363d;
     border-radius: 6px;
     margin-bottom: 16px;
 }
@@ -66,18 +64,18 @@ main {
 .summary p {
     font-size: 14px;
     font-weight: 600;
-    color: #0969da;
+    color: #4493f8;
 }
 
 .summary .low-count {
-    color: #d1242f;
+    color: #f85149;
 }
 
 /* HINT TEXT */
 
 .hint {
     font-size: 12px;
-    color: #59636e;
+    color: #8b949e;
     margin-bottom: 16px;
 }
 
@@ -94,10 +92,10 @@ main {
 .controls select {
     padding: 6px 12px;
     height: 34px;
-    border: 1px solid #d0d7de;
+    border: 1px solid #30363d;
     border-radius: 6px;
-    background-color: #f6f8fa;
-    color: #1f2328;
+    background-color: #161b22;
+    color: #e6edf3;
     font-family: inherit;
     font-size: 14px;
     outline: none;
@@ -108,11 +106,15 @@ main {
     flex: 1;
 }
 
+.controls input::placeholder {
+    color: #8b949e;
+}
+
 .controls input:focus,
 .controls select:focus {
-    background-color: #ffffff;
-    border-color: #0969da;
-    box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.3);
+    background-color: #0d1117;
+    border-color: #4493f8;
+    box-shadow: 0 0 0 3px rgba(68, 147, 248, 0.4);
 }
 
 .controls select {
@@ -122,7 +124,7 @@ main {
 /* ATTENDANCE SECTION - box with grey header like GitHub's file list */
 
 .attendance-section {
-    border: 1px solid #d0d7de;
+    border: 1px solid #30363d;
     border-radius: 6px;
     overflow: hidden;
 }
@@ -131,8 +133,8 @@ main {
     font-size: 14px;
     font-weight: 600;
     padding: 16px;
-    background-color: #f6f8fa;
-    border-bottom: 1px solid #d0d7de;
+    background-color: #161b22;
+    border-bottom: 1px solid #30363d;
 }
 
 /* TABLE */
@@ -153,14 +155,14 @@ th {
     padding: 10px 16px;
     font-size: 12px;
     font-weight: 600;
-    color: #59636e;
-    border-bottom: 1px solid #d0d7de;
+    color: #8b949e;
+    border-bottom: 1px solid #30363d;
 }
 
 td {
     padding: 10px 16px;
     font-size: 14px;
-    border-bottom: 1px solid #d8dee4;
+    border-bottom: 1px solid #21262d;
 }
 
 /* numbers in monospace font like GitHub code */
@@ -179,18 +181,19 @@ tbody tr:last-child td {
 tbody tr {
     cursor: pointer;
     user-select: none;
+    touch-action: manipulation;
     transition: background-color 0.2s ease;
 }
 
 tbody tr:hover {
-    background-color: #f6f8fa;
+    background-color: #161b22;
 }
 
 /* MESSAGE ROW */
 
 td.message {
     text-align: center;
-    color: #59636e;
+    color: #8b949e;
     padding: 32px;
 }
 
@@ -198,9 +201,9 @@ td.message {
 
 .present-btn {
     padding: 4px 12px;
-    border: 1px solid rgba(31, 35, 40, 0.15);
+    border: 1px solid rgba(240, 246, 252, 0.1);
     border-radius: 6px;
-    background-color: #1f883d;
+    background-color: #238636;
     color: #ffffff;
     font-family: inherit;
     font-size: 12px;
@@ -210,22 +213,23 @@ td.message {
 }
 
 .present-btn:hover {
-    background-color: #1a7f37;
+    background-color: #2ea043;
 }
 
 .present-btn:active {
-    background-color: #187733;
+    background-color: #2ea043;
 }
 
 /* LOW ATTENDANCE (WARNING) */
 
 tbody tr.warning td {
-    color: #d1242f;
+    color: #f85149;
     font-weight: 600;
 }
 
-tbody tr.warning {
-    background-color: #ffebe9;
+tbody tr.warning,
+tbody tr.warning:hover {
+    background-color: rgba(248, 81, 73, 0.1);
 }
 
 /* FOOTER */
@@ -233,9 +237,9 @@ tbody tr.warning {
 footer {
     text-align: center;
     padding: 24px;
-    color: #59636e;
+    color: #8b949e;
     font-size: 12px;
-    border-top: 1px solid #d0d7de;
+    border-top: 1px solid #30363d;
 }
 
 /* RESPONSIVE DESIGN - TABLETS */
