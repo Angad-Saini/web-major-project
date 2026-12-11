@@ -4,11 +4,26 @@ const attendanceTable = document.getElementById("attendanceTable");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
 const classAverage = document.getElementById("classAverage");
+const lowCount = document.getElementById("lowCount");
 
 
 // VARIABLES
 
 let studentArray = [];
+let highlightLow = false; // becomes true when a row is double clicked
+
+
+// CALCULATING PERCENTAGE
+
+function getPercentage(student) {
+
+    // if classes held is 0 we cant divide by it, so percentage is 0
+    if (student.held === 0) {
+        return 0;
+    }
+
+    return Math.round((student.attended / student.held) * 100);
+}
 
 
 // FETCHING DATA FROM JSON
@@ -27,9 +42,7 @@ async function loadAttendance() {
         studentArray = studentArray.map((student) => {
             return {
                 ...student,
-                percentage: student.held === 0
-                    ? 0
-                    : (student.attended / student.held) * 100
+                percentage: getPercentage(student)
             };
         });
 
@@ -37,29 +50,40 @@ async function loadAttendance() {
 
     } catch (error) {
         console.log("Error: " + error);
-        classAverage.textContent = "Unable to load attendance data.";
+        classAverage.textContent = "Class Average: --";
+        showMessage("Unable to load attendance data.");
     }
 }
 
 loadAttendance();
 
 
+// SHOWING A MESSAGE IN THE TABLE
+
+function showMessage(text) {
+
+    attendanceTable.innerHTML = "";
+
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 6;
+    cell.classList.add("message");
+    cell.textContent = text;
+
+    row.appendChild(cell);
+    attendanceTable.appendChild(row);
+}
+
+
 // DISPLAYING ATTENDANCE
 
-function displayAttendance(students = studentArray) {
+function displayAttendance(students) {
 
     attendanceTable.innerHTML = "";
 
     if (students.length === 0) {
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
-
-        cell.colSpan = 5;
-        cell.textContent = "No records found";
-
-        row.appendChild(cell);
-        attendanceTable.appendChild(row);
-
+        showMessage("No records found");
         return;
     }
 
@@ -67,71 +91,56 @@ function displayAttendance(students = studentArray) {
 
         const row = document.createElement("tr");
 
+        // Highlight students below 75% (only after double click)
+        if (highlightLow === true && student.percentage < 75) {
+            row.classList.add("warning");
+        }
+
         const roll = document.createElement("td");
         roll.textContent = student.roll;
 
         const name = document.createElement("td");
         name.textContent = student.name;
 
-        // Highlight students below 75%
-        if (student.percentage < 75) {
-            name.classList.add("low-attendance-name");
-        }
-
-        // CLASSES HELD INPUT
         const held = document.createElement("td");
+        held.textContent = student.held;
 
-        const heldInput = document.createElement("input");
-        heldInput.type = "number";
-        heldInput.min = "0";
-        heldInput.step = "1";
-        heldInput.value = student.held;
-        heldInput.classList.add("attendance-input");
+        const attended = document.createElement("td");
+        attended.textContent = student.attended;
 
-        heldInput.addEventListener("change", () => {
+        const percentage = document.createElement("td");
+        percentage.textContent = student.percentage + "%";
 
-            student.held = Math.max(0, parseInt(heldInput.value) || 0);
 
-            // Attended classes cannot exceed classes held
-            if (student.attended > student.held) {
-                student.attended = student.held;
+        // PRESENT BUTTON
+        const action = document.createElement("td");
+        const presentButton = document.createElement("button");
+        presentButton.textContent = "Present";
+        presentButton.classList.add("present-btn");
+
+        // Click event - adds 1 to held and attended
+        presentButton.addEventListener("click", () => {
+            student.held = student.held + 1;
+            student.attended = student.attended + 1;
+            student.percentage = getPercentage(student);
+
+            updateAttendance();
+        });
+
+        action.appendChild(presentButton);
+
+
+        // Double click event - turns red highlight on or off
+        row.addEventListener("dblclick", (event) => {
+
+            // dont do anything if the Present button was double clicked
+            if (event.target.tagName === "BUTTON") {
+                return;
             }
 
-            updatePercentage(student);
+            highlightLow = !highlightLow;
             updateAttendance();
         });
-
-        held.appendChild(heldInput);
-
-
-        // CLASSES ATTENDED INPUT
-        const attended = document.createElement("td");
-
-        const attendedInput = document.createElement("input");
-        attendedInput.type = "number";
-        attendedInput.min = "0";
-        attendedInput.max = student.held;
-        attendedInput.step = "1";
-        attendedInput.value = student.attended;
-        attendedInput.classList.add("attendance-input");
-
-        attendedInput.addEventListener("change", () => {
-
-            student.attended = Math.max(
-                0,
-                Math.min(student.held, parseInt(attendedInput.value) || 0)
-            );
-
-            updatePercentage(student);
-            updateAttendance();
-        });
-
-        attended.appendChild(attendedInput);
-
-
-        // ATTENDANCE PERCENTAGE
-        const percentage = document.createElement("td");
-        percentage.textContent = student.percentage.toFixed(2) + "%";
 
 
         // ADDING CELLS TO ROW
@@ -140,19 +149,10 @@ function displayAttendance(students = studentArray) {
         row.appendChild(held);
         row.appendChild(attended);
         row.appendChild(percentage);
+        row.appendChild(action);
 
         attendanceTable.appendChild(row);
     });
-}
-
-
-// UPDATING PERCENTAGE
-
-function updatePercentage(student) {
-
-    student.percentage = student.held === 0
-        ? 0
-        : (student.attended / student.held) * 100;
 }
 
 
@@ -160,7 +160,7 @@ function updatePercentage(student) {
 
 function filterAttendance() {
 
-    const value = searchInput.value.toLowerCase();
+    const value = searchInput.value.trim().toLowerCase();
 
     const filteredStudents = studentArray.filter((student) => {
 
@@ -206,12 +206,27 @@ function calculateAverage() {
         return total + student.percentage;
     }, 0);
 
-    const average = studentArray.length === 0
-        ? 0
-        : totalPercentage / studentArray.length;
+    let average = 0;
+
+    if (studentArray.length > 0) {
+        average = totalPercentage / studentArray.length;
+    }
 
     classAverage.textContent =
         "Class Average: " + average.toFixed(2) + "%";
+}
+
+
+// COUNTING LOW ATTENDANCE STUDENTS
+
+function countLowAttendance() {
+
+    // filter() to find students below 75%
+    const lowStudents = studentArray.filter((student) => {
+        return student.percentage < 75;
+    });
+
+    lowCount.textContent = "Below 75%: " + lowStudents.length + " students";
 }
 
 
@@ -226,6 +241,8 @@ function updateAttendance() {
     displayAttendance(sortedStudents);
 
     calculateAverage();
+
+    countLowAttendance();
 }
 
 

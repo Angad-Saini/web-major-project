@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+/* STYLING INSPIRED BY GITHUB'S UI (github.com) */
+/* colours, borders, buttons and table style taken from GitHub's look */
 
 * {
     padding: 0;
@@ -7,88 +8,98 @@
 }
 
 body {
-    font-family: 'Roboto Mono', sans-serif;
-    background-color: #f4f6fb;
-    color: #1e293b;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background-color: #ffffff;
+    color: #1f2328;
 }
 
-/* HEADER */
+/* HEADER - dark bar like GitHub's top navbar */
 
 header {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    height: 110px;
-    background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    gap: 12px;
+    padding: 16px 32px;
+    background-color: #24292f;
 }
 
-header h3 {
-    font-size: 26px;
-    font-weight: 700;
-    color: #2563eb;
-    letter-spacing: 2px;
+header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 1px;
 }
 
 header span {
-    font-size: 12px;
-    color: #64748b;
-    margin-top: 5px;
+    font-size: 14px;
+    color: #9198a1;
 }
 
 /* MAIN */
 
 main {
-    max-width: 1200px;
+    max-width: 1100px;
     width: 90%;
-    margin: 35px auto;
+    margin: 32px auto;
 }
 
-/* SUMMARY */
+/* SUMMARY - like a GitHub box */
 
 .summary {
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
-    padding: 25px 30px;
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    margin-bottom: 25px;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+    background-color: #f6f8fa;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    margin-bottom: 16px;
 }
 
 .summary h2 {
-    font-size: 18px;
-    color: #1e293b;
-}
-
-.summary p {
-    font-size: 13px;
-    color: #2563eb;
+    font-size: 16px;
     font-weight: 600;
 }
 
-/* CONTROLS */
+.summary p {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0969da;
+}
+
+.summary .low-count {
+    color: #d1242f;
+}
+
+/* HINT TEXT */
+
+.hint {
+    font-size: 12px;
+    color: #59636e;
+    margin-bottom: 16px;
+}
+
+/* CONTROLS - search box and dropdown */
 
 .controls {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 25px;
+    gap: 8px;
+    margin-bottom: 16px;
 }
 
 .controls input,
 .controls select {
-    padding: 12px 15px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background-color: #ffffff;
-    color: #334155;
+    padding: 6px 12px;
+    height: 34px;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    background-color: #f6f8fa;
+    color: #1f2328;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 14px;
     outline: none;
     transition: 0.2s ease;
 }
@@ -99,23 +110,29 @@ main {
 
 .controls input:focus,
 .controls select:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    background-color: #ffffff;
+    border-color: #0969da;
+    box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.3);
 }
 
-/* ATTENDANCE SECTION */
+.controls select {
+    cursor: pointer;
+}
+
+/* ATTENDANCE SECTION - box with grey header like GitHub's file list */
 
 .attendance-section {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 25px;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    overflow: hidden;
 }
 
 .attendance-section h2 {
-    font-size: 18px;
-    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 16px;
+    background-color: #f6f8fa;
+    border-bottom: 1px solid #d0d7de;
 }
 
 /* TABLE */
@@ -132,85 +149,102 @@ table {
     white-space: nowrap;
 }
 
-thead {
-    background-color: #f1f5f9;
-}
-
 th {
-    padding: 15px;
-    font-size: 11px;
-    color: #64748b;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #59636e;
+    border-bottom: 1px solid #d0d7de;
 }
 
 td {
-    padding: 15px;
-    font-size: 12px;
-    border-bottom: 1px solid #f1f5f9;
+    padding: 10px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid #d8dee4;
+}
+
+/* numbers in monospace font like GitHub code */
+td:nth-child(1),
+td:nth-child(3),
+td:nth-child(4),
+td:nth-child(5) {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 13px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
 }
 
 tbody tr {
+    cursor: pointer;
+    user-select: none;
     transition: background-color 0.2s ease;
 }
 
 tbody tr:hover {
-    background-color: #f8fafc;
+    background-color: #f6f8fa;
 }
 
-/* EDITABLE ATTENDANCE INPUTS */
+/* MESSAGE ROW */
 
-.attendance-input {
-    width: 85px;
-    padding: 9px 10px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    background-color: #f8fafc;
-    color: #1e293b;
+td.message {
+    text-align: center;
+    color: #59636e;
+    padding: 32px;
+}
+
+/* PRESENT BUTTON - green like GitHub's main button */
+
+.present-btn {
+    padding: 4px 12px;
+    border: 1px solid rgba(31, 35, 40, 0.15);
+    border-radius: 6px;
+    background-color: #1f883d;
+    color: #ffffff;
     font-family: inherit;
     font-size: 12px;
-    text-align: center;
-    outline: none;
-    transition: 0.2s ease;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
-.attendance-input:hover {
-    border-color: #94a3b8;
-    background-color: #ffffff;
+.present-btn:hover {
+    background-color: #1a7f37;
 }
 
-.attendance-input:focus {
-    border-color: #2563eb;
-    background-color: #ffffff;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+.present-btn:active {
+    background-color: #187733;
 }
 
-/* REMOVE DEFAULT NUMBER INPUT ARROWS */
+/* LOW ATTENDANCE (WARNING) */
 
-.attendance-input::-webkit-inner-spin-button,
-.attendance-input::-webkit-outer-spin-button {
-    opacity: 1;
+tbody tr.warning td {
+    color: #d1242f;
+    font-weight: 600;
 }
 
-/* LOW ATTENDANCE NAME */
-
-.low-attendance-name {
-    color: #dc2626;
-    font-weight: 700;
+tbody tr.warning {
+    background-color: #ffebe9;
 }
 
 /* FOOTER */
 
 footer {
     text-align: center;
-    padding: 25px;
-    color: #94a3b8;
-    font-size: 11px;
+    padding: 24px;
+    color: #59636e;
+    font-size: 12px;
+    border-top: 1px solid #d0d7de;
 }
 
 /* RESPONSIVE DESIGN - TABLETS */
 
 @media screen and (max-width: 768px) {
+
+    header {
+        padding: 14px 20px;
+    }
 
     main {
         width: 95%;
@@ -219,7 +253,6 @@ footer {
 
     .summary {
         flex-direction: column;
-        gap: 12px;
         text-align: center;
     }
 
@@ -233,17 +266,9 @@ footer {
         width: 100%;
     }
 
-    .attendance-section {
-        padding: 15px;
-    }
-
     th,
     td {
-        padding: 12px;
-    }
-
-    .attendance-input {
-        width: 75px;
+        padding: 10px 12px;
     }
 }
 
@@ -252,15 +277,17 @@ footer {
 @media screen and (max-width: 480px) {
 
     header {
-        height: 90px;
+        flex-direction: column;
+        gap: 2px;
+        padding: 12px;
     }
 
-    header h3 {
-        font-size: 22px;
+    header h1 {
+        font-size: 18px;
     }
 
     header span {
-        font-size: 10px;
+        font-size: 12px;
     }
 
     main {
@@ -268,36 +295,41 @@ footer {
         margin: 15px auto;
     }
 
-    .summary {
-        padding: 18px;
-    }
-
-    .summary h2,
-    .attendance-section h2 {
+    .summary h2 {
         font-size: 15px;
     }
 
     .summary p {
-        font-size: 11px;
+        font-size: 12px;
     }
 
-    .attendance-section {
-        padding: 12px;
+    table {
+        white-space: normal;
     }
 
     th,
     td {
-        padding: 10px;
+        padding: 8px 5px;
+        font-size: 11px;
+    }
+
+    td:nth-child(1),
+    td:nth-child(3),
+    td:nth-child(4),
+    td:nth-child(5) {
+        font-size: 11px;
+    }
+
+    th {
         font-size: 10px;
     }
 
-    .attendance-input {
-        width: 65px;
-        padding: 8px 5px;
+    .present-btn {
+        padding: 4px 8px;
         font-size: 10px;
     }
 
     footer {
-        font-size: 9px;
+        font-size: 10px;
     }
 }

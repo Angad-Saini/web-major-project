@@ -9,7 +9,7 @@
 <body>
 
     <header>
-        <h3>Attendx</h3>
+        <h1>ATTENDX</h1>
         <span>Student Attendance Tracker</span>
     </header>
 
@@ -18,7 +18,10 @@
         <section class="summary">
             <h2>Attendance Overview</h2>
             <p id="classAverage">Class Average: Loading...</p>
+            <p id="lowCount" class="low-count"></p>
         </section>
+
+        <p class="hint">Tip: click <strong>Present</strong> to mark attendance. Double-click any row to highlight students below 75%.</p>
 
         <section class="controls">
             <input
@@ -47,6 +50,7 @@
                             <th>Classes Held</th>
                             <th>Classes Attended</th>
                             <th>Attendance %</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
 
