@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendx</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h3>Attendx</h3>
+        <span>Student Attendance Tracker</span>
+    </header>
+
+    <main>
+
+        <section class="summary">
+            <h2>Attendance Overview</h2>
+            <p id="classAverage">Class Average: Loading...</p>
+        </section>
+
+        <section class="controls">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by name or roll number..."
+            >
+
+            <select id="sortSelect">
+                <option value="">Sort By</option>
+                <option value="percentage">Attendance: Low to High</option>
+                <option value="name">Name: A-Z</option>
+            </select>
+        </section>
+
+        <section class="attendance-section">
+
+            <h2>Student Attendance</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll no.</th>
+                            <th>Student Name</th>
+                            <th>Classes Held</th>
+                            <th>Classes Attended</th>
+                            <th>Attendance %</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceTable"></tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ATTENDX | Student Attendance Management System</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
