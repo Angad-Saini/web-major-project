@@ -81,7 +81,7 @@ Each record in `attendance.json` has a roll number, name, classes held and class
 
 **Attendance Percentage = (Classes Attended / Classes Held) × 100**
 
-The percentage is rounded to a whole number. It is calculated by the code and not stored in the JSON file, so it always stays correct when attendance changes.
+The percentage is rounded to 2 decimal places. It is calculated by the code and not stored in the JSON file, so it always stays correct when attendance changes.
 
 If classes held is 0, the percentage is shown as 0% (dividing by zero would give `NaN`).
 

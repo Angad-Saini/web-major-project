@@ -23,7 +23,10 @@ function getPercentage(student) {
         return 0;
     }
 
-    return Math.round((student.attended / student.held) * 100);
+    const percent = (student.attended / student.held) * 100;
+
+    // round to 2 decimal places
+    return Math.round(percent * 100) / 100;
 }
 
 
@@ -110,7 +113,7 @@ function displayAttendance(students) {
         attended.textContent = student.attended;
 
         const percentage = document.createElement("td");
-        percentage.textContent = student.percentage + "%";
+        percentage.textContent = student.percentage.toFixed(2) + "%";
 
 
         // PRESENT BUTTON
